@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARQ_MANOEL_PREVIA_ESTRUTURAL - 3D - Monolite</title>
+<title>FUNDAÇÃO E ESTRUTURAL - MANOEL - 3D - Monolite</title>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
 <style>
 html,body{margin:0;height:100%}
@@ -9,17 +9,31 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#F7F6F2;color:#1F
 header{background:#3A4459;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 16px}
 header img{height:40px;display:block}
 h1{font-size:16px;margin:0;font-weight:600} .sub{font-size:12px;color:#D9D5C8}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid #E4E0D5}
+.tabs button{font:inherit;font-size:13px;padding:7px 14px;border-radius:18px;border:1px solid #3A4459;
+  background:#fff;color:#3A4459;cursor:pointer}
+.tabs button.on{background:#3A4459;color:#fff}
 model-viewer{flex:1;width:100%;background:radial-gradient(#ffffff,#E9E5DA)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:9px 16px;font-size:12px;background:#fff;border-top:1px solid #E4E0D5}
+.leg:empty{display:none}
 .leg span{display:inline-flex;align-items:center;gap:6px}
 .leg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid #0002}
 footer{font-size:11px;color:#7A7F8C;padding:6px 16px 10px;background:#fff}
 </style></head><body>
-<header><img src="../assets/logo-3d-online.png" alt="Monolite"><div><h1>ARQ_MANOEL_PREVIA_ESTRUTURAL</h1>
-<div class="sub">Modelo 3D &middot; atualizado em 31/12/2026 17:27</div></div></header>
-<model-viewer src="modelo-20261231-172719.glb" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="12deg"
+<header><img src="../assets/logo-3d-online.png" alt="Monolite"><div><h1>FUNDAÇÃO E ESTRUTURAL - MANOEL</h1>
+<div class="sub">Modelo 3D &middot; atualizado em 31/12/2026 18:57</div></div></header>
+<div class="tabs"><button data-i="0" class="on">Geral</button><button data-i="1">Painéis por cor</button><button data-i="2">Explodido por pavimento</button></div>
+<model-viewer id="mv" src="modelo-1-20261231-185724.glb" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="12deg"
   shadow-intensity="0.7" exposure="1.05" camera-orbit="35deg 60deg auto"
-  ar ar-modes="webxr scene-viewer quick-look" alt="Modelo 3D ARQ_MANOEL_PREVIA_ESTRUTURAL"></model-viewer>
-<div class="leg"><span><i style="background:rgb(242,108,36)"></i>PAINEL 12X15 3.0MM - TERREO</span><span><i style="background:rgb(255,0,0)"></i>PAINEL 12X15 3.4MM - ATE 2 PAV</span><span><i style="background:rgb(0,255,0)"></i>PAINEL FECHAMENTO</span></div>
-<footer>Monolite Arquitetura e Constru&ccedil;&otilde;es &middot; gire com um dedo, aproxime com dois</footer>
+  ar ar-modes="webxr scene-viewer quick-look" alt="Modelo 3D FUNDAÇÃO E ESTRUTURAL - MANOEL"></model-viewer>
+<div class="leg" id="leg"></div>
+<footer>Monolite Arquitetura e Constru&ccedil;&otilde;es &middot; escolha a vista acima &middot; gire com um dedo, aproxime com dois</footer>
+<script>
+var M=[{g:"modelo-1-20261231-185724.glb",l:""},{g:"modelo-2-20261231-185724.glb",l:"\u003cspan\u003e\u003ci style=\u0022background:rgb(242,108,36)\u0022\u003e\u003c/i\u003ePAINEL 12X15 3.0MM - TERREO\u003c/span\u003e\u003cspan\u003e\u003ci style=\u0022background:rgb(255,0,0)\u0022\u003e\u003c/i\u003ePAINEL 12X15 3.4MM - ATE 2 PAV\u003c/span\u003e\u003cspan\u003e\u003ci style=\u0022background:rgb(0,255,0)\u0022\u003e\u003c/i\u003ePAINEL FECHAMENTO\u003c/span\u003e"},{g:"modelo-3-20261231-185724.glb",l:"\u003cspan\u003e\u003ci style=\u0022background:rgb(242,108,36)\u0022\u003e\u003c/i\u003ePAINEL 12X15 3.0MM - TERREO\u003c/span\u003e\u003cspan\u003e\u003ci style=\u0022background:rgb(255,0,0)\u0022\u003e\u003c/i\u003ePAINEL 12X15 3.4MM - ATE 2 PAV\u003c/span\u003e\u003cspan\u003e\u003ci style=\u0022background:rgb(0,255,0)\u0022\u003e\u003c/i\u003ePAINEL FECHAMENTO\u003c/span\u003e"}];
+var mv=document.getElementById("mv"),leg=document.getElementById("leg");
+function show(i){mv.src=M[i].g;leg.innerHTML=M[i].l;
+  document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",+b.dataset.i===i);});}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){show(+b.dataset.i);};});
+show(0);
+</script>
 </body></html>
